@@ -1,0 +1,47 @@
+digraph flow {
+  graph [rankdir=TB, splines=polyline, nodesep=0.45, ranksep=0.5, fontname="Helvetica", bgcolor="white", pad=0.3];
+  node  [fontname="Helvetica", fontsize=13, color="#2A5FEA", fontcolor="#0B1B3F", style="filled,rounded", fillcolor="#EAF2FF", shape=box, penwidth=1.6, margin="0.22,0.12"];
+  edge  [color="#4B5C80", penwidth=1.4, arrowsize=0.8, fontname="Helvetica", fontsize=11, fontcolor="#4B5C80"];
+
+  start   [label="START", shape=oval, fillcolor="#2A5FEA", fontcolor="white", color="#2A5FEA"];
+  welcome [label="Welcome message\n(introduces CampusConnect AI)"];
+  suggest [label="Display suggested questions\n(clickable cards and chips)"];
+  input   [label="User enters a query\n(type + Enter / Send, or tap a suggestion)"];
+  empty   [label="Input empty?", shape=diamond, fillcolor="#F0EAFF", color="#7C4DFF", margin="0.1,0.05"];
+  hint    [label="Show hint:\n\"Please type a question\"", fillcolor="#FFF4E5", color="#C77700"];
+  intent  [label="Identify user intent\n(normalise, stem, score keywords)", fillcolor="#F0EAFF", color="#7C4DFF"];
+  match   [label="Best score ≥ threshold?", shape=diamond, fillcolor="#F0EAFF", color="#7C4DFF", margin="0.1,0.05"];
+
+  adm  [label="Admission"];
+  exam [label="Examination"];
+  dept [label="Departments"];
+  evt  [label="Events"];
+  fac  [label="Campus\nFacilities"];
+  faq  [label="General\nFAQs"];
+  unk  [label="Unknown query", fillcolor="#FFF4E5", color="#C77700"];
+
+  resp [label="Generate relevant response\n(structured answer + verify-with-college note;\nfallback: polite message + supported topics)", fillcolor="#E3F7EE", color="#1FB36B"];
+  more [label="Ask: \"Is there anything else\nI can help you with?\"", fillcolor="#E3F7EE", color="#1FB36B"];
+  again[label="User needs more help?", shape=diamond, fillcolor="#F0EAFF", color="#7C4DFF", margin="0.1,0.05"];
+  endn [label="END\n(goodbye message)", shape=oval, fillcolor="#2A5FEA", fontcolor="white", color="#2A5FEA"];
+
+  start -> welcome -> suggest -> input -> empty;
+  empty -> hint [label=" yes"];
+  hint -> input;
+  empty -> intent [label=" no"];
+  intent -> match;
+  match -> adm  [label=" yes"];
+  match -> exam;
+  match -> dept;
+  match -> evt;
+  match -> fac;
+  match -> faq;
+  match -> unk  [label=" no"];
+  {adm exam dept evt fac faq unk} -> resp;
+  resp -> more -> again;
+  again -> input [label=" yes: continue\n (context kept)", constraint=false];
+  again -> endn  [label=" no"];
+
+  {rank=same; adm; exam; dept; evt; fac; faq; unk}
+  {rank=same; empty; hint}
+}

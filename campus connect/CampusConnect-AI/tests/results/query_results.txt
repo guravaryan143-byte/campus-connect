@@ -1,0 +1,34 @@
+CampusConnect AI — assignment test queries
+============================================================
+ 1. [PASS] Hello
+     intent: greeting  | reply: Hello!
+ 2. [PASS] What is this chatbot?
+     intent: about_bot  | reply: About CampusConnect AI
+ 3. [PASS] How can I apply for admission?
+     intent: admission_process  | reply: How to apply for admission
+ 4. [PASS] What documents are required for admission?
+     intent: admission_documents  | reply: Documents usually required for admission
+ 5. [PASS] How do semester examinations work?
+     intent: exam_semester  | reply: How semester examinations work
+ 6. [PASS] How can I check my results?
+     intent: exam_results  | reply: Checking your results
+ 7. [PASS] What engineering departments are available?
+     intent: dept_general  | reply: Engineering departments
+ 8. [PASS] Tell me about college events
+     intent: events_general  | reply: College events and activities
+ 9. [PASS] Does the college have a library?
+     intent: facilities_library  | reply: Library
+10. [PASS] Are laboratories available?
+     intent: facilities_labs  | reply: Laboratories
+11. [PASS] What is the attendance requirement?
+     intent: faq_attendance  | reply: Attendance requirement
+12. [PASS] How can I participate in workshops?
+     intent: events_participate  | reply: How to participate in events and workshops
+13. [PASS] Can you help me with academic information?
+     intent: academic_info  | reply: Academic information
+14. [PASS] Tell me something about the college.
+     intent: college_info  | reply: About the college
+15. [PASS] Random unsupported query
+     intent: fallback  | reply: I didn't quite catch that
+============================================================
+Result: 15/15 passed

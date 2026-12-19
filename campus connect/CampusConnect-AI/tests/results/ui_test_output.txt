@@ -1,0 +1,42 @@
+[PASS] Welcome screen is visible on first load
+[PASS] Welcome message introduces CampusConnect AI
+[PASS] Six clickable suggested questions are shown
+[PASS] Online indicator is shown in the header
+[PASS] Sidebar lists 20+ sample questions
+[PASS] Empty input (button) adds no message
+[PASS] Empty input shows a helpful warning
+[PASS] Whitespace-only input (Enter) adds no message
+[PASS] Send button works and the bot replies
+[PASS] Welcome screen hides after the first message
+[PASS] User message is shown
+[PASS] Messages carry timestamps
+[PASS] Answer asks if further help is needed
+[PASS] Input is cleared after sending
+[PASS] Enter key sends a message
+[PASS] Typing indicator appears while the bot 'thinks'
+[PASS] Typing indicator disappears after the reply
+[PASS] Suggestion chips work
+[PASS] Only the newest reply keeps its chips
+[PASS] 'yes' after 'anything else?' shows the topic menu
+[PASS] 'No, that's all' ends politely
+[PASS] HTML in user input is escaped (no injection)
+[PASS] Conversation history is restored after reload (same session)
+[PASS] Clear chat removes all messages
+[PASS] Clear chat brings back the welcome screen
+[PASS] Cleared chat stays cleared after reload
+[PASS] Chat works normally after clearing
+[PASS] Welcome suggestion cards work
+[PASS] Sidebar sample-question buttons work
+[PASS] All 15 assignment queries give a meaningful reply in the UI
+[PASS] Only the unsupported query triggered the fallback
+[PASS] Skip link is first in the tab order
+[PASS] Input has an accessible label
+[PASS] Send button has an accessible name
+[PASS] Thread is an aria-live log
+[PASS] Mobile: sidebar hidden, topic strip visible
+[PASS] Mobile: no horizontal scrolling
+[PASS] Mobile: reply visible
+[PASS] Tablet: layout fits without horizontal scroll
+[PASS] No console errors, warnings or page errors
+
+UI tests: 40/40 passed

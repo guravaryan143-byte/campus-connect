@@ -1,0 +1,47 @@
+✔ required query 1: "Hello" -> greeting (1.737369ms)
+✔ required query 2: "What is this chatbot?" -> about_bot (0.353526ms)
+✔ required query 3: "How can I apply for admission?" -> admission_process (0.357448ms)
+✔ required query 4: "What documents are required for admission?" -> admission_documents (2.583448ms)
+✔ required query 5: "How do semester examinations work?" -> exam_semester (0.226848ms)
+✔ required query 6: "How can I check my results?" -> exam_results (0.809088ms)
+✔ required query 7: "What engineering departments are available?" -> dept_general (0.300041ms)
+✔ required query 8: "Tell me about college events" -> events_general (0.279198ms)
+✔ required query 9: "Does the college have a library?" -> facilities_library (0.438289ms)
+✔ required query 10: "Are laboratories available?" -> facilities_labs (3.615417ms)
+✔ required query 11: "What is the attendance requirement?" -> faq_attendance (0.246902ms)
+✔ required query 12: "How can I participate in workshops?" -> events_participate (0.332459ms)
+✔ required query 13: "Can you help me with academic information?" -> academic_info (0.182867ms)
+✔ required query 14: "Tell me something about the college." -> college_info (0.231933ms)
+✔ required query 15: "Random unsupported query" -> fallback (0.301011ms)
+✔ there are at least 15 sample questions covering all six categories (0.094536ms)
+✔ every sample question resolves to its declared intent (5.582749ms)
+✔ every chip, welcome card and category starter produces a real answer (no fallback) (2.943338ms)
+✔ every intent has a title, intro, and at least one keyword (0.129132ms)
+✔ no invented links, URLs or phone numbers appear in any response (0.688482ms)
+✔ answers about official matters tell students to verify with the college (0.326394ms)
+✔ empty and whitespace input returns an 'empty' reply without crashing (0.104208ms)
+✔ odd inputs are handled and always produce non-blank output (4.305672ms)
+✔ unsupported queries trigger the fallback with suggestions (0.808255ms)
+✔ repeated fallbacks escalate their wording instead of repeating forever (0.404207ms)
+✔ matching is case-, punctuation- and plural-insensitive (0.293918ms)
+✔ small typos are tolerated (0.17924ms)
+✔ greeting words inside a longer question do not hijack the intent (0.12887ms)
+✔ phrasing variations map to the right intent (0.803362ms)
+✔ every answer asks whether the user needs further assistance (0.150106ms)
+✔ 'yes' after 'anything else?' opens the topic menu (1.141629ms)
+✔ 'no' and 'No, that's all' end the conversation politely (0.282528ms)
+✔ 'tell me more' continues the current topic (0.205338ms)
+✔ 'tell me more' on a topic without extra detail offers related questions (0.229267ms)
+✔ 'more' with no earlier topic shows the menu instead of failing (0.140826ms)
+✔ thanks and goodbye are recognised (0.14964ms)
+✔ conversation history is kept and reset() clears it (0.213649ms)
+✔ state can be saved and restored (used for the session history) (0.221026ms)
+✔ replies are independent copies (mutating one does not corrupt the knowledge base) (0.19472ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.171595

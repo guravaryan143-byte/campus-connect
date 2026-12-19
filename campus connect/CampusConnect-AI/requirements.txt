@@ -1,0 +1,6 @@
+# The chatbot itself (frontend/) has NO runtime dependencies: plain HTML, CSS and JavaScript.
+# These packages are only needed for the optional developer tools in tests/ and documentation/.
+playwright>=1.40      # browser tests + screenshots  (then run: playwright install chromium)
+reportlab>=4.0        # builds the PDF assignment report
+pillow>=10.0          # image sizing for the report
+# The flowchart/architecture PNGs are rendered with Graphviz (system package: `dot`).

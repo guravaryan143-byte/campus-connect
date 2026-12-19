@@ -1,0 +1,26 @@
+digraph arch {
+  graph [rankdir=TB, splines=true, nodesep=0.7, ranksep=0.7, fontname="Helvetica", bgcolor="white", pad=0.3, compound=true];
+  node  [fontname="Helvetica", fontsize=13, color="#2A5FEA", fontcolor="#0B1B3F", style="filled,rounded", fillcolor="#EAF2FF", shape=box, penwidth=1.6, margin="0.22,0.14"];
+  edge  [color="#4B5C80", penwidth=1.4, arrowsize=0.8, fontname="Helvetica", fontsize=11, fontcolor="#4B5C80"];
+
+  user [label="Student /\nVisitor", shape=oval, fillcolor="#2A5FEA", fontcolor="white"];
+
+  subgraph cluster_browser {
+    label="Web browser (everything runs client-side)"; fontname="Helvetica-Bold"; fontsize=14; fontcolor="#0B1B3F";
+    style="rounded,filled"; fillcolor="#F8FBFF"; color="#BFD2F5"; penwidth=1.6;
+
+    ui   [label="Presentation layer\nindex.html · styles.css · app.js\n(welcome screen, bubbles, chips,\ntyping indicator, timestamps)"];
+    eng  [label="Chatbot engine\nengine.js\n(normalise → stem → score intents\n→ context rules → build reply)", fillcolor="#F0EAFF", color="#7C4DFF"];
+    kb   [label="Knowledge base\nknowledge.js\n(6 categories · 41 intents ·\nkeywords · structured answers)", fillcolor="#E3F7EE", color="#1FB36B"];
+    store[label="sessionStorage\n(session conversation history)", fillcolor="#FFF4E5", color="#C77700"];
+  }
+
+  host [label="Static hosting\n(GitHub Pages)", shape=box3d, fillcolor="#FFFFFF"];
+
+  user -> ui   [label=" types / taps", dir=both];
+  ui -> eng    [label=" user message"];
+  eng -> ui    [label=" structured reply", constraint=false];
+  eng -> kb    [label=" lookup", dir=both];
+  ui -> store  [label=" save / restore", dir=both];
+  host -> ui   [label=" serves files", style=dashed];
+}

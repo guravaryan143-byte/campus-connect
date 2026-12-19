@@ -1,0 +1,12 @@
+{
+  "name": "campusconnect-ai",
+  "version": "1.0.0",
+  "description": "CampusConnect AI — Smart College Assistant (rule-based chatbot, Assignment 1: Chatbot Development)",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8000 --directory frontend",
+    "test": "node --test tests/engine.test.js",
+    "test:queries": "node tests/run_queries.js"
+  }
+}

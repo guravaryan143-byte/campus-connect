@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="CampusConnect AI is a smart college assistant chatbot for admissions, examinations, departments, events, campus facilities and student FAQs.">
+  <meta name="theme-color" content="#EAF2FF">
+  <title>CampusConnect AI — Smart College Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#message-input">Skip to the message box</a>
+
+  <!-- Reusable logo mark -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="logo-mark" viewBox="0 0 48 48">
+      <defs>
+        <linearGradient id="lg" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#2A5FEA"/>
+          <stop offset="1" stop-color="#7C4DFF"/>
+        </linearGradient>
+      </defs>
+      <rect width="48" height="48" rx="14" fill="url(#lg)"/>
+      <path d="M13 15.5A4.5 4.5 0 0 1 17.5 11h13A4.5 4.5 0 0 1 35 15.5v9a4.5 4.5 0 0 1-4.5 4.5H24l-6.2 5.2c-.7.6-1.8.1-1.8-.8V29h-.5A4.5 4.5 0 0 1 13 24.5z" fill="#fff"/>
+      <path d="M24 15.2l1.5 3.6 3.6 1.5-3.6 1.5-1.5 3.6-1.5-3.6-3.6-1.5 3.6-1.5z" fill="#4F5BEA"/>
+    </symbol>
+  </svg>
+
+  <div class="app">
+    <!-- ============ Left rail: brand + topics (desktop) ============ -->
+    <aside class="rail" aria-label="Topics and sample questions">
+      <div class="brand">
+        <svg class="brand-mark" width="44" height="44" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <div>
+          <p class="brand-name">CampusConnect AI</p>
+          <p class="brand-tag">Smart College Assistant</p>
+        </div>
+      </div>
+
+      <nav class="topics" id="topics" aria-label="Sample questions by topic"></nav>
+
+      <p class="rail-note">
+        Rule-based assistant that runs in your browser. Answers are general guidance or labelled sample data, not official college records.
+      </p>
+    </aside>
+
+    <!-- ============ Chat panel ============ -->
+    <main class="chat" aria-label="CampusConnect AI chat">
+      <header class="chat-head">
+        <div class="chat-id">
+          <svg class="head-mark" width="40" height="40" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <div>
+            <h1 class="chat-title">CampusConnect AI</h1>
+            <p class="status"><span class="dot" aria-hidden="true"></span>Online</p>
+          </div>
+        </div>
+        <button type="button" class="btn-clear" id="clear-btn" aria-label="Clear conversation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          <span>Clear chat</span>
+        </button>
+      </header>
+
+      <div class="thread" id="thread" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation">
+        <!-- Welcome screen (shown until the first message) -->
+        <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+          <svg class="welcome-mark" width="64" height="64" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <h2 id="welcome-title" class="welcome-title"></h2>
+          <p class="welcome-intro" id="welcome-intro"></p>
+          <ul class="cards" id="welcome-cards" aria-label="Suggested questions"></ul>
+          <p class="welcome-note" id="welcome-note"></p>
+        </section>
+
+        <ol class="messages" id="messages"></ol>
+      </div>
+
+      <div class="topic-strip" id="topic-strip" aria-label="Quick topics"></div>
+
+      <form class="composer" id="composer" autocomplete="off" novalidate>
+        <label class="sr-only" for="message-input">Type your question</label>
+        <input type="text" id="message-input" name="message" maxlength="300" placeholder="Ask about admissions, exams, departments…" enterkeyhint="send" autocomplete="off">
+        <button type="submit" class="btn-send" id="send-btn" aria-label="Send message">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+        </button>
+      </form>
+      <p class="hint" id="hint" role="status">Press Enter to send. Your chat stays in this browser tab only.</p>
+    </main>
+  </div>
+
+  <noscript><p class="noscript">CampusConnect AI needs JavaScript to run. Please enable it in your browser.</p></noscript>
+
+  <script src="js/knowledge.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
